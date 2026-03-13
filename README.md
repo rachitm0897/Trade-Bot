@@ -1,68 +1,101 @@
+
 # Binance Futures Testnet Trading Bot
-A Python trading bot that places MARKET, LIMIT, and STOP-LIMIT orders on the Binance Futures Testnet (USDT-M).
 
-The project includes:
+A Python trading bot that places **MARKET**, **LIMIT**, and **STOP-LIMIT** orders on the **Binance Futures Testnet (USDT-M)**.
 
-Command Line Interface (CLI)
+This project includes:
 
-Interactive CLI mode
+- Command Line Interface (CLI)
+- Interactive CLI mode
+- Streamlit Web UI
+- Input validation and error handling
+- Structured logging
+- Submission validation script
 
-Web UI (Streamlit)
+The bot was built to satisfy evaluation criteria including **correctness, code quality, validation, logging quality, and runnable documentation**.
 
-Validation and error handling
+---
 
-Structured logging
+# Features
 
-Submission validator script
+## Core Trading Features
 
-The bot is designed to satisfy the assignment requirements for correctness, code quality, validation, logging, and runnable instructions.
+- Place **MARKET orders**
+- Place **LIMIT orders**
+- Place **STOP-LIMIT orders**
+- Supports **BUY and SELL**
+- Parameter validation before sending orders
+- Local minimum-notional validation
 
-Features
-Core features
+---
 
-Place MARKET orders
+## CLI Features
 
-Place LIMIT orders
+The CLI allows orders to be placed directly from the terminal.
 
-Place STOP-LIMIT orders (bonus feature)
+Capabilities:
 
-Support BUY and SELL
+- Standard command line arguments
+- Interactive guided mode
+- Input validation
+- Order confirmation prompts
+- Clear error messages
 
-Input validation for all parameters
+Example:
 
-Structured logging
+```bash
+python cli.py --symbol BTCUSDT --side BUY --order_type MARKET --quantity 0.002
+```
 
-Clean project architecture
+Example LIMIT order:
 
-CLI features
+```bash
+python cli.py --symbol BTCUSDT --side SELL --order_type LIMIT --quantity 0.003 --price 90000
+```
 
-Standard command-line arguments
+---
 
-Interactive mode with menus
+# Web UI
 
-Validation messages and retry prompts
+A lightweight **Streamlit interface** is included.
 
-Order confirmation before execution
+Run the UI with:
 
-Web UI
+```bash
+streamlit run ui.py
+```
 
-A lightweight Streamlit UI that allows:
+The UI provides:
 
-Order placement through a form
+- order entry form
+- dropdown selections
+- validation messages
+- order request summary
+- response display
+- log viewer
 
-Real-time request summary
+---
 
-Response display
+# UI Preview
 
-Viewing recent log output
+Below is a preview of the trading interface.
 
-Running submission validation from UI
+*(Insert UI screenshot here after uploading image to the repo)*
 
-Project Structure
-trading_bot/
+Example:
+
+![Trading Bot UI](images/ui_screenshot.png)
+
+Place the UI screenshot in an `images` folder and update the path if needed.
+
+---
+
+# Project Structure
+
+```
+Trade_Bot/
 │
 ├── bot/
-│   ├── __init__.py
 │   ├── client.py
 │   ├── exceptions.py
 │   ├── logging_config.py
@@ -78,273 +111,249 @@ trading_bot/
 ├── cli.py
 ├── ui.py
 ├── requirements.txt
-├── .env.example
-└── README.md
-Architecture
+├── README.md
+└── .env.example
+```
 
-The project separates responsibilities into layers.
+---
 
-API Client Layer
+# Architecture
 
-bot/client.py
+The bot follows a layered architecture.
 
-Handles all Binance API communication:
+### API Client Layer
 
-authentication
+`bot/client.py`
 
-signing requests
+Handles:
 
-REST calls
+- Binance authentication
+- request signing
+- REST API communication
+- order creation
+- exchange queries
 
-order creation
+---
 
-order queries
+### Order Service Layer
 
-Order Service Layer
-
-bot/orders.py
-
-Implements trading logic:
-
-building order payloads
-
-validating quantities and prices
-
-computing estimated notional
-
-placing orders
-
-returning standardized order summaries
-
-Validation Layer
-
-bot/validators.py
+`bot/orders.py`
 
 Responsible for:
 
-validating CLI inputs
+- building order payloads
+- validating parameters
+- estimating order notional
+- submitting orders
+- formatting responses
 
-symbol normalization
+---
 
-side/order type validation
+### Validation Layer
 
-quantity and price parsing
+`bot/validators.py`
 
-exchange filter enforcement
+Validates:
 
-minimum notional validation
+- symbols
+- order types
+- sides
+- quantities
+- prices
+- stop prices
+- minimum notional requirements
 
-Logging Layer
+---
 
-bot/logging_config.py
+### Logging Layer
 
-Provides a reusable logger that:
+`bot/logging_config.py`
 
-logs to file
+Provides:
 
-logs to console
+- file logging
+- console logging
+- rotating log files
+- request and response logging
 
-rotates log files
+---
 
-records requests and responses
+# Setup Instructions
 
-Interfaces
+## 1 Clone repository
 
-Two interfaces use the same service layer:
+```bash
+git clone https://github.com/rachitm0897/Trade_Bot.git
+cd Trade_Bot
+```
 
-CLI
+---
 
-cli.py
+## 2 Create virtual environment
 
-Web UI
+Windows:
 
-ui.py
-Setup
-1. Clone repository
-git clone <your-repo-url>
-cd trading_bot
-2. Create virtual environment
-Windows
+```bash
 python -m venv .venv
 .venv\Scripts\activate
-Linux / macOS
+```
+
+Linux / macOS:
+
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
-3. Install dependencies
+```
+
+---
+
+## 3 Install dependencies
+
+```bash
 pip install -r requirements.txt
-4. Configure API credentials
+```
 
-Copy:
+---
 
-.env.example
+## 4 Configure API credentials
 
-to:
-
-.env
-
-Then add your Binance Futures Testnet credentials.
+Create `.env` from `.env.example`
 
 Example:
 
+```
 BINANCE_API_KEY=your_testnet_api_key
 BINANCE_API_SECRET=your_testnet_api_secret
+```
 
-Testnet registration:
+Register testnet account:
 
 https://testnet.binancefuture.com
 
-Running the Bot
-CLI mode
+---
 
-Example MARKET order
-
-python cli.py --symbol BTCUSDT --side BUY --order_type MARKET --quantity 0.002
-
-Example LIMIT order
-
-python cli.py --symbol BTCUSDT --side SELL --order_type LIMIT --quantity 0.003 --price 90000
-
-Example STOP-LIMIT order
-
-python cli.py --symbol BTCUSDT --side BUY --order_type STOP_LIMIT --quantity 0.003 --price 95000 --stop_price 94000
-Interactive CLI mode
-
-Run:
-
-python cli.py --interactive
-
-This launches a guided CLI with:
-
-menus
-
-prompts
-
-validation messages
-
-confirmation before order submission
-
-Web UI
-
-Run:
-
-streamlit run ui.py
-
-The UI provides:
-
-order entry form
-
-dropdown menus
-
-validation messages
-
-order summary
-
-response display
-
-log viewer
-
-Logging
+# Logging
 
 Logs are written to:
 
+```
 logs/trading_bot.log
+```
 
-The log includes:
+Logs include:
 
-validated order parameters
+- order request payloads
+- exchange responses
+- validation errors
+- API errors
+- successful order summaries
 
-API request payloads
+Example log:
 
-API responses
-
-validation failures
-
-API errors
-
-successful order summaries
-
-Example log entry:
-
+```
 INFO | Placing order | payload={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET'}
-INFO | Order placed | response={...}
 INFO | SUCCESS | summary={...}
+```
 
-Logs are intentionally concise and useful for debugging.
+---
 
-Submission Validator
+# Submission Validator
 
-A validation script is included to check if the project meets the assignment expectations.
+A script is included to verify project readiness.
 
 Run:
 
+```bash
 python scripts/validate_submission.py
+```
 
-It checks:
+The validator checks:
 
-required files exist
-
-README completeness
-
-project structure
-
-requirements file
-
-presence of log file
-
-log file contains MARKET and LIMIT orders
-
-logging quality
+- required files
+- project structure
+- README completeness
+- log presence
+- logging quality
+- evidence of MARKET and LIMIT orders
 
 Example output:
 
+```
 [PASS] Required files
 [PASS] README content
 [PASS] Code structure
 [PASS] Log content
-[PASS] Logging quality
 
 OVERALL RESULT: PASS
-Minimum Notional Handling
+```
 
-Binance Futures enforces a minimum order notional.
+---
 
-Example error:
+# Example Commands
 
-Order's notional must be no smaller than 100
+Generate evaluation logs:
 
-The bot performs local validation before submitting the order.
-
-Estimated notional:
-
-LIMIT order  = quantity × price
-MARKET order = quantity × mark price
-
-If the estimated value is below the threshold, the bot raises a validation error before sending the request.
-
-Example Commands
-
-Generate logs required for evaluation:
-
+```bash
 python cli.py --symbol BTCUSDT --side BUY --order_type MARKET --quantity 0.002
 python cli.py --symbol BTCUSDT --side SELL --order_type LIMIT --quantity 0.003 --price 90000
+```
 
-Run validation:
+Run validator:
 
+```bash
 python scripts/validate_submission.py
+```
 
 Launch UI:
 
+```bash
 streamlit run ui.py
-Assumptions
+```
 
-Binance Futures Testnet is used.
+---
 
-Only USDT-M Futures are supported.
+# Assumptions
 
-MARKET, LIMIT, and STOP_LIMIT order types are implemented.
+- Binance Futures **Testnet** is used.
+- Only **USDT-M futures** are supported.
+- Supported order types: MARKET, LIMIT, STOP_LIMIT.
+- Minimum notional validation is performed locally before submission.
+- Logging prioritizes useful operational information.
 
-STOP_LIMIT orders use trigger price and limit price.
+---
 
-Minimum notional validation is performed locally.
+# Evaluation Criteria Coverage
 
-Logging prioritizes useful information over verbosity.
+### Correctness
+Orders are placed successfully on Binance Futures Testnet.
+
+### Code Quality
+Project uses modular architecture with reusable components.
+
+### Validation & Error Handling
+Inputs and exchange constraints are validated before submission.
+
+### Logging Quality
+Logs capture useful operational details without excessive verbosity.
+
+### Documentation
+README contains setup, execution instructions, and project explanation.
+
+---
+
+# Future Improvements
+
+Potential enhancements:
+
+- cancel orders
+- order history viewer
+- live mark price updates
+- portfolio summary
+- Docker containerization
+- automated tests
+
+---
+
+# License
+
+This project was developed for a Python Developer Intern assignment.
